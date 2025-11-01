@@ -1,0 +1,82 @@
+Feature: Manage To-Do List
+  As a user who has access to todos platform
+  I want to manage my todos effectively
+
+AC1 -  Add a todo item to the todo list
+   Given I am on the todo page
+   When I enter "Wash Car" in the input box
+   And I press enter
+   Then the new todo item should be displayed in the todo list
+   And the items left count should be increased by one
+
+AC2 - Add multiple items to todo list
+    Given I am on the todo page
+    When I enter more than one to-do item sequentially (e.g., “Buy groceries”, “Pay bills”) into the input box and presses Enter after each
+    Then each item should appear in the to-do list in the order they were added
+    And the total to-do count should equal the number of items added
+
+AC3- Entering duplicated active todo items are displayed with error message
+    Given I have  one active todo item in todo list
+    When I enter same name again which I already have in my todo list and press enter
+    Then I should see error message saying duplicate active todo items are not allowed
+
+AC4- Delete todo items before complete it and check total count reduce after delete
+   Given I have  2 active todo item in my todo list
+   When I click remove icon of one of the todo item
+   Then removed item should de disappeared from the todo list
+   And items left count should be reduced by one
+
+AC5 -Edit already added todo item
+  Given I have a todo item in my todo list
+  When I double click on the todo item
+  And I update the name of the item and press enter
+  Then I should see the updated new value in todo item
+
+
+AC6- Complete todo item from full todo list
+  Given I have 2 todo items in my todo list
+  When I click checkbox icon beside one of the todo item
+  Then I should see strikethrough style appear in the selected item with a tick on check box
+  And the count of items left should decrease by one
+  When I click "Completed" section
+  Then I should see completed item in "Completed" list with strikethrough and with tick mark
+
+AC7 - Filter todo items with All,Active and Completed
+Given I have 3 todo items in my todo list
+  When I click checkbox icon beside one of the todo item
+  And I click "Active" section
+  Then I should see two todo items in "Active" section
+  When I click "Completed" section
+  Then I should see a one todo Item
+  When I click "All" section
+  Then I should see 3 items with one strikethrough
+  And I should see "2 items left"
+
+AC8- Clear Completed todo Items
+  Given I have 3 todo items in "Completed" section and 2 items in "Active" section
+  When I click "Clear Completed" option and go to "Completed" Section
+  Then I should see empty list under "Completed" section
+  When I go to "Active" section
+  Then I should see 2 todo items
+  WHen I go to 'All" section
+  Then I should see 2 active todo items
+  And I should see "2 items left"
+
+AC9- Enter lengthily text as a todo item with multiple character combinations including special characters
+   Given I am on the todos page
+   When input "car @$&*@ (!*&(%( ^)(^__^ ))(*^******* 12313 564 87~!@#$%^&*()_+=` ZXCVBNM,ASDFGHJKL;QWERT oiuhgf " as todo item
+   And Press enter
+   Then check item count is 1
+   And todo item should be same as the input values
+
+AC10- Select all todo items by clicking down arrow
+   Given I have 2 todo items in my todo list
+   When I click down arrow on  top left hand in text filed
+   Then I should see all the todo Items are selected with "0 items left" text
+
+AC11- Data persistence with page refresh
+    Given I have 2 todo items in my todo list
+    When I refresh page
+    Then I should see my added todo items
+
+
